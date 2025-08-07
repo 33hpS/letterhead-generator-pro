@@ -1,0 +1,21 @@
+name = "letterhead-generator-pro"
+compatibility_date = "2025-08-07"
+compatibility_flags = ["nodejs_compat"]
+
+[site]
+bucket = "./build"
+entry-point = "workers-site"
+
+[[rules]]
+type = "Rule"
+pattern = "/*"
+action = "rewrite"
+value = "/index.html"
+
+[env.production]
+name = "letterhead-generator-pro-prod"
+route = "letterhead-generator-pro.pages.dev/*"
+
+[env.staging]
+name = "letterhead-generator-pro-staging"
+route = "staging-letterhead-generator-pro.pages.dev/*"
